@@ -22,12 +22,15 @@ export const allProjects = [
     demo: "https://www.kumardeveloper.com/",
   },
   {
-    title: "Learnify - E-learning website",
+    title: "NSU Tech Club",
     description:
-      "Built a full-stack e-learning web application using Django and Bootstrap, enabling user authentication, course enrollment, and content management. Focused on scalable backend architecture and responsive UI design to provide a seamless and engaging learning experience.",
-    stack: ["Django", "HTML", "Bootstrap", "Python"],
-    image: "/learnify.png",
-    github: "https://github.com/codewithganeshhh/Learnify",
+      "NSU Tech Club is a website for Netaji Subhas University's official tech club. It promotes learning, innovation, and collaboration in technology through workshops, hackathons, and real-world projects.",
+    stack: ["HTML", "Bootstrap", "Web3Form API"],
+    image: "/techclub.png",
+    github:
+      "https://github.com/codewithganeshhh/NSU-TECH-CLUB",
+    demo:
+      "https://codewithganeshhh.github.io/NSU-TECH-CLUB/",
   },
   {
     title: "Jamshedpur EcoSync — Smart Waste Management",
@@ -69,28 +72,6 @@ export const allProjects = [
     demo:
       "https://best-bites-dusky.vercel.app/",
   },
-  {
-    title: "NSU Tech Club",
-    description:
-      "NSU Tech Club is a website for Netaji Subhas University's official tech club. It promotes learning, innovation, and collaboration in technology through workshops, hackathons, and real-world projects.",
-    stack: ["HTML", "Bootstrap", "Web3Form API"],
-    image: "/techclub.png",
-    github:
-      "https://github.com/codewithganeshhh/NSU-TECH-CLUB",
-    demo:
-      "https://codewithganeshhh.github.io/NSU-TECH-CLUB/",
-  },
-  {
-    title: "Dynamic Weather Dashboard",
-    description:
-      "A dynamic weather dashboard that displays real-time weather information for any city worldwide. It features enabling users to check weather conditions, forecasts, and more.",
-    stack: ["JavaScript", "Bootstrap", "Weather API"],
-    image: "/weather.png",
-    github:
-      "https://github.com/codewithganeshhh/Dynamic-Weather-Dashboard",
-    demo:
-      "https://codewithganeshhh.github.io/Dynamic-Weather-Dashboard/",
-  },
 ];
 
-export const techFilters = ["All", "Client Work", "React", "Node", "Django", "JavaScript"];
+export const techFilters = ["All", "Client Work", "React", "Node", "HTML", "JavaScript"];
