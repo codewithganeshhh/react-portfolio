@@ -56,7 +56,7 @@ const AboutMe = () => {
 
               <div className="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
                 <p>
-                  Based in <strong className="text-white font-semibold">Hyderabad, India</strong>, I specialize in engineering full-stack web applications from responsive frontend interfaces to scalable backend APIs and containerized cloud deployments.
+                  Based in <strong className="text-white font-semibold">Jamshedpur, India</strong>, I specialize in engineering full-stack web applications from responsive frontend interfaces to scalable backend APIs and containerized cloud deployments.
                 </p>
                 <p>
                   My core stack includes <span className="text-blue-400 font-medium">React</span>, <span className="text-blue-400 font-medium">Node.js</span>, <span className="text-blue-400 font-medium">Express</span>, <span className="text-blue-400 font-medium">MongoDB</span>, <span className="text-blue-400 font-medium">Docker</span>, and <span className="text-blue-400 font-medium">Kubernetes</span>. I prioritize writing clean, modular code with solid architecture, robust error-handling, and intuitive user experiences.
@@ -71,7 +71,7 @@ const AboutMe = () => {
             <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:border-rose-500/50 hover:bg-rose-950/40 hover:text-white hover:-translate-y-0.5 transition-all duration-200 cursor-default">
                 <LuMapPin className="text-rose-400 text-sm" />
-                <span>Hyderabad, Telangana</span>
+                <span>Jamshedpur, Jharkhand</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:border-emerald-500/50 hover:bg-emerald-950/40 hover:text-white hover:-translate-y-0.5 transition-all duration-200 cursor-default">
                 <BsCheckCircleFill className="text-emerald-400 text-xs" />

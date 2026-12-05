@@ -8,7 +8,7 @@ export const aboutMeData = {
     focus: "Full-Stack Development, Scalable Web Systems & Cloud",
     description:
       "Full-stack software developer experienced in engineering modern web applications with React, Node.js, Express, MongoDB, Docker, and Kubernetes. Passionate about solving complex problems through maintainable code and building high-performance products.",
-    location: "Hyderabad, Telangana, India",
+    location: "Jamshedpur, Jharkhand, India",
     status: "Open to opportunities",
   },
   pillars: [

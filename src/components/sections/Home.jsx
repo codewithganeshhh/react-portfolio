@@ -225,10 +225,10 @@ export const Home = () => {
                       className="absolute inset-0 shadow-[inset_0_0_24px_rgba(2,6,23,0.35)] bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent pointer-events-none"
                     />
 
-                    {/* Location Tag: Hyderabad, Telangana, India */}
+                    {/* Location Tag: Jamshedpur, Jharkhand, India */}
                     <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-950/85 border border-slate-800/80 text-[11px] font-medium text-slate-300 backdrop-blur-sm">
                       <span className="text-rose-400">📍</span>
-                      <span>Hyderabad, Telangana, India</span>
+                      <span>Jamshedpur, Jharkhand, India</span>
                     </div>
                   </div>
 
