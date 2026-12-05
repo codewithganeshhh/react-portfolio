@@ -20,7 +20,7 @@ import { TiltCard } from "../ui/TiltCard";
 import { Canvas3D } from "../ui/Canvas3D";
 
 const stats = [
-  { value: "6+ Months", label: "Real-world Experience", desc: "Software & Web Development" },
+  { value: "1+ Year", label: "Real-world Experience", desc: "Software & Web Development" },
   { value: "5+ Projects", label: "Deployed & Maintained", desc: "Full-Stack & Cloud Solutions" },
   { value: "1st Place", label: "University Hackathon", desc: "Innovation & Problem Solving" },
   { value: "Oracle Certified", label: "Associate Verified", desc: "Java & Database Foundations" },
@@ -214,15 +214,15 @@ export const Home = () => {
                       alt={homeData.image.alt}
                       width={homeData.image.width}
                       height={homeData.image.height}
-                      className="w-full h-[300px] sm:h-[330px] object-cover object-[50%_18%] filter brightness-[0.98] contrast-[1.04] transition-transform duration-500 group-hover/photo:scale-103"
+                      className="w-full h-[300px] sm:h-[330px] object-cover object-[50%_12%] filter brightness-[0.95] contrast-[1.03] transition-transform duration-500 group-hover/photo:scale-103"
                       loading="eager"
                       fetchPriority="high"
                     />
 
-                    {/* Smooth bottom vignette gradient */}
+                    {/* Subtle edge framing & smooth bottom vignette gradient */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none"
+                      className="absolute inset-0 shadow-[inset_0_0_24px_rgba(2,6,23,0.35)] bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent pointer-events-none"
                     />
 
                     {/* Location Tag: Hyderabad, Telangana, India */}

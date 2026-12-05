@@ -31,7 +31,7 @@ export const homeData = {
     { name: "Git", category: "DevOps" },
   ],
   stats: [
-    { value: "6+", label: "Months Experience", desc: "Software & Web Dev" },
+    { value: "1+", label: "Year Experience", desc: "Software & Web Dev" },
     { value: "5+", label: "Projects Deployed", desc: "Full Stack & Modern Web" },
     { value: "1st", label: "Hackathon Champion", desc: "University Tech Fest" },
     { value: "5+", label: "Certifications", desc: "Oracle & Industry Verified" },
@@ -54,8 +54,8 @@ export const homeData = {
   image: {
     src: "/ganesh.jpg",
     alt: "Portrait of Ganesh Kumar",
-    width: 420,
-    height: 520,
+    width: 792,
+    height: 1024,
   },
 };
 

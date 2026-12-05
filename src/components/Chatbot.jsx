@@ -409,7 +409,7 @@ export function Chatbot() {
                   <img
                     src={homeData.image.src}
                     alt="Ganesh"
-                    className="w-10 h-10 rounded-xl object-cover shadow-sm border border-slate-700"
+                    className="w-10 h-10 rounded-xl object-cover object-top shadow-sm border border-slate-700"
                   />
                   <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-500 border-2 border-slate-900 rounded-full"></span>
                 </div>
@@ -590,7 +590,7 @@ export function Chatbot() {
               <img
                 src={homeData.image.src}
                 alt="Ganesh"
-                className="w-10 h-10 rounded-full object-cover"
+                className="w-10 h-10 rounded-full object-cover object-top"
               />
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-slate-900 rounded-full"></span>
             </div>
