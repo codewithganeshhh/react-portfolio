@@ -14,6 +14,7 @@ export const allProjects = [
   {
     title: "Kumar Developer — Construction & Infrastructure",
     badge: "Live Client Project",
+    repoLabel: "Client Repo (Private)",
     description:
       "Production website built for Kumar Developer (Ranchi), a construction and infrastructure development firm. Features an editorial architectural aesthetic showcasing turnkey civil engineering, commercial & residential project portfolios, service catalogs, and client inquiries.",
     stack: ["Client Work", "Responsive UI", "Dark & Light Theme", "Production"],
@@ -27,6 +28,26 @@ export const allProjects = [
     stack: ["Django", "HTML", "Bootstrap", "Python"],
     image: "/learnify.png",
     github: "https://github.com/codewithganeshhh/Learnify",
+  },
+  {
+    title: "Jamshedpur EcoSync — Smart Waste Management",
+    badge: "Live Project",
+    hideGithub: true,
+    description:
+      "Smart waste management and civic collaboration platform built for Jamshedpur. Enables citizens to collaborate with local authorities (JNAC/JUSCO) to submit location-tagged waste reports, schedule smart pickups, track resolution status, and engage via an Eco Leaderboard and Admin Portal.",
+    stack: ["Civic Tech", "Location Tagging", "Admin Portal", "Vercel"],
+    image: "/ecosync.jpg",
+    demo: "https://ecosync-blush.vercel.app/",
+  },
+  {
+    title: "Asha Shoes — WhatsApp Automation Billing",
+    badge: "Live Client Project",
+    hideGithub: true,
+    description:
+      "Retail billing portal with WhatsApp receipt automation built for Asha Shoes. Features an admin analytics dashboard tracking daily, monthly, and cumulative revenue, invoice generation with discount management, transaction history lookup, bilingual Hindi/English support, and Dark Mode.",
+    stack: ["Client Work", "WhatsApp Automation", "Billing Dashboard", "Vercel"],
+    image: "/billing-software.png",
+    demo: "https://billing-software-green.vercel.app/",
   },
   {
     title: "University Management System",

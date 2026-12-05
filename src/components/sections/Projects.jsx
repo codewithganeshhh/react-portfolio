@@ -157,7 +157,12 @@ export const Projects = () => {
 
                       {/* Links */}
                       <div className="flex gap-4 items-center text-sm font-semibold mt-auto pt-4 border-t border-slate-800">
-                        {hasGithub ? (
+                        {project.hideGithub ? (
+                          <span className="inline-flex items-center gap-1.5 text-emerald-400/90 text-xs font-medium">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                            <span>Live Deployment</span>
+                          </span>
+                        ) : hasGithub ? (
                           <a
                             href={project.github}
                             target="_blank"
@@ -170,7 +175,7 @@ export const Projects = () => {
                         ) : (
                           <span className="inline-flex items-center gap-1.5 text-slate-500 text-xs font-medium">
                             <FaLock className="text-[11px]" />
-                            <span>Client Repo (Private)</span>
+                            <span>{project.repoLabel || "Private Repo"}</span>
                           </span>
                         )}
                         {showLive && (
