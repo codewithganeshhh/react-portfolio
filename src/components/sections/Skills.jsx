@@ -1,9 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FaJava,
-  FaNodeJs,
-} from "react-icons/fa";
+import { FaJava, FaNodeJs } from "react-icons/fa";
 import {
   SiReact,
   SiNextdotjs,
@@ -35,10 +32,18 @@ import {
   SiGit,
 } from "react-icons/si";
 import { TbInfinity } from "react-icons/tb";
-import { LuLayers, LuNetwork } from "react-icons/lu";
+import {
+  LuLayers,
+  LuNetwork,
+  LuLayoutGrid,
+  LuServer,
+  LuContainer,
+  LuDatabase,
+  LuTerminal,
+} from "react-icons/lu";
 import { marqueeRow1, marqueeRow2, categories } from "../../constants/skills";
 
-// Authentic Brand Icons Map
+// Official brand icons lookup
 const iconMap = {
   react: <SiReact className="text-[#61DAFB]" />,
   nextjs: <SiNextdotjs className="text-white" />,
@@ -75,23 +80,47 @@ const iconMap = {
   mvc: <LuLayers className="text-[#38BDF8]" />,
 };
 
-// Clean Vertical Marquee Item (matching user's reference image)
-const MinimalMarqueeItem = ({ tech }) => {
-  return (
-    <div className="group/item flex flex-col items-center justify-center gap-2.5 px-4 py-2 shrink-0 cursor-default select-none">
-      <div className="w-12 h-12 flex items-center justify-center text-4xl transition-all duration-300 group-hover/item:scale-115 group-hover/item:-translate-y-1">
-        {iconMap[tech.icon] || <span className="text-lg font-bold">{tech.name[0]}</span>}
-      </div>
-      <span className="text-xs sm:text-sm font-medium text-slate-300 group-hover/item:text-white transition-colors tracking-wide text-center whitespace-nowrap">
-        {tech.name}
-      </span>
-    </div>
-  );
+// Uniform domain styling & icon mapping
+const DOMAIN_THEMES = {
+  frontend: {
+    icon: <LuLayoutGrid className="text-base text-blue-400" />,
+    iconWrap: "bg-blue-950/60 border-blue-800/60 group-hover/row:border-blue-500/60 group-hover/row:bg-blue-900/50",
+    bar: "bg-blue-500",
+  },
+  backend: {
+    icon: <LuServer className="text-base text-emerald-400" />,
+    iconWrap: "bg-emerald-950/60 border-emerald-800/60 group-hover/row:border-emerald-500/60 group-hover/row:bg-emerald-900/50",
+    bar: "bg-emerald-500",
+  },
+  devops: {
+    icon: <LuContainer className="text-base text-cyan-400" />,
+    iconWrap: "bg-cyan-950/60 border-cyan-800/60 group-hover/row:border-cyan-500/60 group-hover/row:bg-cyan-900/50",
+    bar: "bg-cyan-400",
+  },
+  database: {
+    icon: <LuDatabase className="text-base text-purple-400" />,
+    iconWrap: "bg-purple-950/60 border-purple-800/60 group-hover/row:border-purple-500/60 group-hover/row:bg-purple-900/50",
+    bar: "bg-purple-500",
+  },
+  languages: {
+    icon: <LuTerminal className="text-base text-amber-400" />,
+    iconWrap: "bg-amber-950/60 border-amber-800/60 group-hover/row:border-amber-500/60 group-hover/row:bg-amber-900/50",
+    bar: "bg-amber-400",
+  },
 };
 
-// Continuous Infinite Marquee Track (Seamless Loop)
+const MinimalMarqueeItem = ({ tech }) => (
+  <div className="group/item flex flex-col items-center justify-center gap-2.5 px-4 py-2 shrink-0 cursor-default select-none">
+    <div className="w-12 h-12 flex items-center justify-center text-4xl transition-all duration-300 group-hover/item:scale-115 group-hover/item:-translate-y-1">
+      {iconMap[tech.icon] || <span className="text-lg font-bold">{tech.name[0]}</span>}
+    </div>
+    <span className="text-xs sm:text-sm font-medium text-slate-300 group-hover/item:text-white transition-colors tracking-wide text-center whitespace-nowrap">
+      {tech.name}
+    </span>
+  </div>
+);
+
 const InfiniteMarqueeTrack = ({ items, animationClass }) => {
-  // Duplicate array for seamless infinite looping
   const displayItems = [...items, ...items];
 
   return (
@@ -108,7 +137,11 @@ const InfiniteMarqueeTrack = ({ items, animationClass }) => {
 const Skills = () => {
   const [selectedFilter, setSelectedFilter] = useState("All");
 
-  const filterOptions = ["All", ...categories.map((c) => c.title)];
+  const filterTabs = [
+    { key: "All", label: "All" },
+    ...categories.map((c) => ({ key: c.title, label: c.tabLabel || c.title })),
+  ];
+
   const displayedCategories =
     selectedFilter === "All"
       ? categories
@@ -119,11 +152,10 @@ const Skills = () => {
       id="skills"
       className="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#030712] text-slate-100 overflow-hidden border-t border-slate-800/60"
     >
-      {/* Background Ambient Glow */}
+      {/* Subtle Top Glow */}
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-blue-600/10 via-cyan-500/5 to-transparent blur-3xl" />
 
       <div className="max-w-7xl mx-auto relative z-10 space-y-20">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3.5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/60 border border-blue-800/40 text-blue-400 text-xs font-mono font-semibold uppercase tracking-widest">
@@ -140,118 +172,144 @@ const Skills = () => {
           </p>
         </div>
 
-        {/* ── 2-Row Opposite Bidirectional Marquee ── */}
+        {/* 2-Row Bidirectional Marquee */}
         <div className="relative py-4 space-y-6">
-          {/* Edge Gradient Masks for Smooth Fade */}
           <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-36 z-20 bg-gradient-to-r from-[#030712] via-[#030712]/90 to-transparent" />
           <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-36 z-20 bg-gradient-to-l from-[#030712] via-[#030712]/90 to-transparent" />
 
-          {/* Row 1: Right to Left (Web, Runtimes & Languages) */}
-          <InfiniteMarqueeTrack
-            items={marqueeRow1}
-            animationClass="animate-marquee-left"
-          />
-
-          {/* Row 2: Left to Right (DevOps, Cloud, Containers & Architecture) */}
-          <InfiniteMarqueeTrack
-            items={marqueeRow2}
-            animationClass="animate-marquee-right"
-          />
+          <InfiniteMarqueeTrack items={marqueeRow1} animationClass="animate-marquee-left" />
+          <InfiniteMarqueeTrack items={marqueeRow2} animationClass="animate-marquee-right" />
         </div>
 
-        {/* ── Handcrafted Category Matrix (Non-AI Architecture Breakdown) ── */}
-        <div className="space-y-8 pt-6">
-          
-          {/* Header & Filter Controls */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-800/80">
+        {/* Architectural Domain Matrix */}
+        <div className="space-y-6 pt-4">
+          {/* Header & Crisp Single-Row Filter Switcher */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-1">
               <span className="text-xs font-mono font-semibold text-blue-400 uppercase tracking-widest">
                 Architecture Breakdown
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Specialized Competency Matrix
+              <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Core Engineering Matrix
               </h3>
             </div>
 
-            {/* Filter Pills */}
-            <div className="flex flex-wrap gap-1.5">
-              {filterOptions.map((title) => (
-                <button
-                  key={title}
-                  onClick={() => setSelectedFilter(title)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 border ${
-                    selectedFilter === title
-                      ? "bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/30"
-                      : "bg-slate-900/70 text-slate-400 border-slate-800 hover:text-white hover:border-slate-700"
-                  }`}
-                >
-                  {title === "All" ? "All Specialties" : title}
-                </button>
-              ))}
+            {/* Segmented Tab Bar */}
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-slate-800/90 self-start lg:self-auto">
+              {filterTabs.map((tab) => {
+                const isActive = selectedFilter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setSelectedFilter(tab.key)}
+                    className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 whitespace-nowrap ${
+                      isActive
+                        ? "text-white"
+                        : "text-slate-400 hover:text-slate-200"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="skillsFilterActive"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-blue-600 shadow-md shadow-blue-600/25"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Categorized Architecture Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {/* Balanced Hairline Row Surface */}
+          <div className="rounded-2xl border border-slate-800/80 bg-[#070c18]/75 backdrop-blur-md divide-y divide-slate-800/70 overflow-hidden shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]">
             <AnimatePresence mode="popLayout">
-              {displayedCategories.map((cat, idx) => (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3, delay: idx * 0.04 }}
-                  key={cat.title}
-                  className="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between space-y-5 hover:border-slate-700/80 transition-all duration-300"
-                >
-                  {/* Card Header */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-mono text-blue-400 font-bold tracking-wider">
-                        {cat.code}
-                      </span>
-                      <span className="text-[10px] font-mono text-slate-500 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
-                        {cat.skills.length} tools
-                      </span>
+              {displayedCategories.map((cat) => {
+                const theme = DOMAIN_THEMES[cat.domainKey] || DOMAIN_THEMES.frontend;
+
+                return (
+                  <motion.div
+                    layout="position"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    key={cat.title}
+                    className="group/row relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-6 sm:p-7 items-center hover:bg-slate-900/45 transition-colors duration-300"
+                  >
+                    {/* Left Edge Hover Accent */}
+                    <span
+                      aria-hidden="true"
+                      className={`hidden sm:block absolute left-0 top-5 bottom-5 w-[3px] rounded-r-full opacity-0 group-hover/row:opacity-100 transition-opacity duration-300 ${theme.bar}`}
+                    />
+
+                    {/* Domain Summary Column */}
+                    <div className="lg:col-span-4 space-y-2">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-300 group-hover/row:scale-105 ${theme.iconWrap}`}
+                        >
+                          {theme.icon}
+                        </div>
+                        <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                          {cat.title}
+                        </h4>
+                      </div>
+                      <p className="text-xs sm:text-[13px] text-slate-400 leading-relaxed pl-12">
+                        {cat.desc}
+                      </p>
                     </div>
 
-                    <h4 className="text-base sm:text-lg font-bold text-white">
-                      {cat.title}
-                    </h4>
+                    {/* Interactive Tech Chips Column */}
+                    <div className="lg:col-span-8">
+                      <div className="flex flex-wrap gap-2.5">
+                        {cat.skills.map((skill) => (
+                          <div
+                            key={skill.name}
+                            className="group/chip relative inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800/90 hover:border-slate-700 hover:bg-slate-900 hover:-translate-y-0.5 transition-all duration-200 cursor-default"
+                          >
+                            {/* Subtle brand color wash on hover */}
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover/chip:opacity-100 transition-opacity duration-200"
+                              style={{
+                                background: `radial-gradient(circle at 20% 50%, ${skill.color}16 0%, transparent 72%)`,
+                                boxShadow: `inset 0 0 0 1px ${skill.color}38`,
+                              }}
+                            />
 
-                    <p className="text-xs text-slate-400 leading-relaxed font-normal">
-                      {cat.desc}
-                    </p>
-                  </div>
+                            <span className="relative z-10 text-base sm:text-lg flex items-center shrink-0 transition-transform duration-200 group-hover/chip:scale-110">
+                              {iconMap[skill.icon] || (
+                                <span className="font-bold text-xs">{skill.name[0]}</span>
+                              )}
+                            </span>
 
-                  {/* Skills Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-800/60">
-                    {cat.skills.map((skill, sIdx) => (
-                      <div
-                        key={sIdx}
-                        className="group/pill flex items-center gap-2.5 p-2 rounded-xl bg-slate-950/70 border border-slate-800/70 hover:border-slate-700 hover:bg-slate-900/90 hover:-translate-y-0.5 transition-all duration-200 cursor-default"
-                      >
-                        <div className="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-sm shrink-0 transition-transform group-hover/pill:scale-105">
-                          {iconMap[skill.icon] || <span className="font-bold text-xs">{skill.name[0]}</span>}
-                        </div>
-                        <div className="min-w-0 space-y-0.5">
-                          <p className="text-xs font-semibold text-white group-hover/pill:text-blue-300 transition-colors truncate">
-                            {skill.name}
-                          </p>
-                          <p className="text-[10px] font-mono text-slate-400 truncate">
-                            {skill.role}
-                          </p>
-                        </div>
+                            <span className="relative z-10 text-xs sm:text-[13px] font-semibold text-slate-100 group-hover/chip:text-white whitespace-nowrap">
+                              {skill.name}
+                            </span>
+
+                            {skill.role && (
+                              <>
+                                <span className="hidden sm:inline relative z-10 text-slate-700 text-xs">
+                                  ·
+                                </span>
+                                <span className="hidden sm:inline relative z-10 text-[11px] font-medium text-slate-400 group-hover/chip:text-slate-300 whitespace-nowrap">
+                                  {skill.role}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
+                    </div>
+                  </motion.div>
+                );
+              })}
             </AnimatePresence>
           </div>
-
         </div>
-
       </div>
     </section>
   );
