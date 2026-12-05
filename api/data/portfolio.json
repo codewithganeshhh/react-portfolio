@@ -361,17 +361,17 @@
     ],
     "projects": [
         {
-            "title": "Personal Portfolio",
-            "description": "Built a responsive personal portfolio website using React, Tailwind CSS, and JavaScript to showcase projects, skills, and achievements. Focused on modern UI design with reusable components, smooth navigation, and optimized performance, ensuring a seamless experience across all devices.",
+            "title": "Kumar Developer — Construction & Infrastructure",
+            "badge": "Live Client Project",
+            "description": "Production website built for Kumar Developer (Ranchi), a construction and infrastructure development firm. Features an editorial architectural aesthetic showcasing turnkey civil engineering, commercial & residential project portfolios, service catalogs, and client inquiries.",
             "stack": [
-                "React",
-                "Tailwind CSS",
-                "JavaScript",
-                "Vite"
+                "Client Work",
+                "Responsive UI",
+                "Dark & Light Theme",
+                "Production"
             ],
-            "image": "/portfolio.png",
-            "github": "https://github.com/codewithganeshhh/react-portfolio",
-            "demo": "https://www.aboutganesh.tech"
+            "image": "/kumardeveloper.jpg",
+            "demo": "https://www.kumardeveloper.com/"
         },
         {
             "title": "Learnify - E-learning website",
@@ -411,7 +411,7 @@
         },
         {
             "title": "NSU Tech Club",
-            "description": "NSU Tech Club is a  website for Netaji Subhas University's official tech club. It promotes learning, innovation, and collaboration in technology through workshops, hackathons, and real-world projects. ",
+            "description": "NSU Tech Club is a website for Netaji Subhas University's official tech club. It promotes learning, innovation, and collaboration in technology through workshops, hackathons, and real-world projects.",
             "stack": [
                 "HTML",
                 "Bootstrap",

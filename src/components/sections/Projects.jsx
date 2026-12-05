@@ -1,6 +1,6 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaLock } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { allProjects, techFilters, techDescriptions } from "../../constants/projects";
 
@@ -113,12 +113,18 @@ export const Projects = () => {
                   >
                     {/* Project Image */}
                     {project.image && (
-                      <div className="w-full h-48 bg-slate-950/80 border-b border-slate-800 flex items-center justify-center p-3 overflow-hidden">
+                      <div className="relative w-full h-48 bg-slate-950/80 border-b border-slate-800 flex items-center justify-center p-3 overflow-hidden">
                         <img
                           src={project.image}
                           alt={project.title}
                           className="w-full h-full object-contain group-hover:scale-102 transition-transform duration-300"
                         />
+                        {project.badge && (
+                          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] font-semibold tracking-wide backdrop-blur-md shadow-md">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span>{project.badge}</span>
+                          </span>
+                        )}
                       </div>
                     )}
 
@@ -162,9 +168,9 @@ export const Projects = () => {
                             <span>Code</span>
                           </a>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 text-slate-600 text-xs">
-                            <FaGithub className="text-sm" />
-                            <span>Private</span>
+                          <span className="inline-flex items-center gap-1.5 text-slate-500 text-xs font-medium">
+                            <FaLock className="text-[11px]" />
+                            <span>Client Repo (Private)</span>
                           </span>
                         )}
                         {showLive && (
@@ -175,7 +181,7 @@ export const Projects = () => {
                             className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition-colors ms-auto"
                           >
                             <FaExternalLinkAlt className="text-xs" />
-                            <span>Live Demo</span>
+                            <span>{project.badge ? "Visit Live Site" : "Live Demo"}</span>
                           </a>
                         )}
                       </div>
