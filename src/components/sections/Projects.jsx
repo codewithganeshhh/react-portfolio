@@ -1,6 +1,6 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
-import { FaGithub, FaExternalLinkAlt, FaLock } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { allProjects, techFilters, techDescriptions } from "../../constants/projects";
 
@@ -99,7 +99,6 @@ export const Projects = () => {
               {filteredProjects.map((project, index) => {
                 const stack = project.stack ?? [];
                 const showLive = shouldShowLiveDemo(project.demo);
-                const hasGithub = Boolean(project.github && project.github.trim() !== "");
 
                 return (
                   <motion.div
@@ -156,38 +155,28 @@ export const Projects = () => {
                       </div>
 
                       {/* Links */}
-                      <div className="flex gap-4 items-center text-sm font-semibold mt-auto pt-4 border-t border-slate-800">
-                        {project.hideGithub ? (
-                          <span className="inline-flex items-center gap-1.5 text-emerald-400/90 text-xs font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                            <span>Live Deployment</span>
-                          </span>
-                        ) : hasGithub ? (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
-                          >
-                            <FaGithub className="text-base" />
-                            <span>Code</span>
-                          </a>
+                      <div className="flex gap-4 items-center justify-between text-sm font-semibold mt-auto pt-4 border-t border-slate-800">
+                        {showLive ? (
+                          <>
+                            <span className="inline-flex items-center gap-1.5 text-emerald-400/90 text-xs font-medium">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                              <span>{project.badge ? "Live Deployment" : "Live Web App"}</span>
+                            </span>
+                            <a
+                              href={project.demo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition-colors ms-auto"
+                            >
+                              <FaExternalLinkAlt className="text-xs" />
+                              <span>{project.badge ? "Visit Live Site" : "Live Demo"}</span>
+                            </a>
+                          </>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 text-slate-500 text-xs font-medium">
-                            <FaLock className="text-[11px]" />
-                            <span>{project.repoLabel || "Private Repo"}</span>
+                          <span className="inline-flex items-center gap-1.5 text-slate-400 text-xs font-medium">
+                            <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                            <span>Full-Stack Web Architecture</span>
                           </span>
-                        )}
-                        {showLive && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition-colors ms-auto"
-                          >
-                            <FaExternalLinkAlt className="text-xs" />
-                            <span>{project.badge ? "Visit Live Site" : "Live Demo"}</span>
-                          </a>
                         )}
                       </div>
                     </div>
